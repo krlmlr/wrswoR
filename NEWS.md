@@ -1,5 +1,84 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# wrswoR 1.2.1.9021 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#110).
+
+
+# wrswoR 1.2.1.9020 (2026-11-27)
+
+## Chore
+
+- Tidy DESCRIPTION with usethis::use_tidy_description() (#108).
+
+
+# wrswoR 1.2.1.9019 (2026-11-27)
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#106).
+
+
+# wrswoR 1.2.1.9018 (2026-10-10)
+
+## Chore
+
+- Auto-update from GitHub Actions (#104).
+
+
+# wrswoR 1.2.1.9017 (2026-09-28)
+
+## Bug fixes
+
+### ci
+
+- Restore the custom `after-install` action (#101).
+
+## Chore
+
+- Auto-update from GitHub Actions (#103).
+
+## Continuous integration
+
+- Run coverage checks after pkgdown push.
+
+## Uncategorized
+
+- Feat(ci): Render `README.md` and `index.md` in CI (cynkra/cynkratemplate#118).
+
+
+# wrswoR 1.2.1.9016 (2026-09-26)
+
+- Refactor(ci): Serve the revdep scripts with the actions instead of copying them (cynkra/cynkratemplate#149).
+
+- Feat(ci): Run R-hub checks on every `cran-*` push, through `rhub-setup` and `rhub-check` actions (cynkra/cynkratemplate#145).
+
+- Feat(ci): Report coverage on pull requests from this repository (cynkra/cynkratemplate#146).
+
+- Ci: Bound every job with `timeout-minutes` (cynkra/cynkratemplate#144).
+
+- Fix(revdep2): Let a slice with no packages check nothing instead of failing (cynkra/cynkratemplate#150).
+
+- Feat: Build a binary package in every check job and share it as an artifact (cynkra/cynkratemplate#141).
+
+- Fix(ci): Collect the fleet's workflow fixes after the move to central actions (cynkra/cynkratemplate#139).
+
+
+# wrswoR 1.2.1.9015 (2026-09-26)
+
+## Documentation
+
+- Break lines at meaning boundaries (#91).
+
+- Drop the branch from the coverage badge (#90).
+
+- Harmonize README and pkgdown front page rendering (#89).
+
+- Use `pak::pak()` for the development install (#87).
+
+
 # wrswoR 1.2.1.9014 (2026-09-14)
 
 ## Bug fixes
