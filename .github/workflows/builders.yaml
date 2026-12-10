@@ -1,7 +1,7 @@
 # Uploads the checked tarball to win-builder and macbuilder with the reusable workflow of krlmlr/r-release-actions,
 # whose README describes what each job does, and reports both on the checklist pull request.
 # It builds nothing: it takes the tarball from a green run of R-CMD-check.yaml on the same commit.
-# Every upload is started by hand, because each one sends an email:
+# Every upload is started by hand, because win-builder answers each one by email:
 # `gh workflow run builders.yaml --repo krlmlr/wrswoR --ref <branch> [-f dry-run=true]`.
 # Only on krlmlr/wrswoR: in a fork, the job is skipped.
 on:

@@ -1,7 +1,8 @@
 # Finishes a release once CRAN has accepted it, with the reusable workflow of krlmlr/r-release-actions,
 # whose README describes what a run does.
 # Once Posit's package manager serves the version, it tags `vX.Y.Z` and publishes the draft release that the submission wrote.
-# A run without a draft release does nothing.
+# It then commits the development version and merges or closes the release's pull request, as that README describes.
+# A run that finds no submitted release to finish does nothing.
 # Nightly, and by hand with `gh workflow run release-status.yaml --repo krlmlr/wrswoR [-f dry-run=true]`.
 # Only on krlmlr/wrswoR: in a fork, the job is skipped.
 on:
