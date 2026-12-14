@@ -3,8 +3,7 @@
 # It builds nothing: it uploads the tarball that a green run of R-CMD-check.yaml on the same commit built, checked and uploaded.
 # A real run writes a draft release and no tag, and the maintainer follows the confirmation link CRAN mails.
 # Dispatch it by hand on the branch to release:
-# `gh workflow run cran-submission.yaml --repo krlmlr/wrswoR --ref <branch> [-f dry-run=true]`.
-# Only on krlmlr/wrswoR: in a fork, the job is skipped.
+# `gh workflow run cran-submission.yaml --ref <branch> [-f dry-run=true]`.
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +22,6 @@ permissions: {}
 
 jobs:
   submit:
-    if: github.repository == 'krlmlr/wrswoR'
     uses: krlmlr/r-release-actions/.github/workflows/cran-submission.yaml@main
     permissions:
       actions: read
