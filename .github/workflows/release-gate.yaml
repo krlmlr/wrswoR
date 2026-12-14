@@ -3,8 +3,7 @@
 # It fails on what CRAN requires, reports on what CRAN expects,
 # and keeps one comment on the checklist pull request.
 # Dispatch it by hand on the branch to release, after the run of R-CMD-check.yaml on its head, and again after every change:
-# `gh workflow run release-gate.yaml --repo krlmlr/wrswoR --ref <branch>`.
-# Only on krlmlr/wrswoR: in a fork, the job is skipped.
+# `gh workflow run release-gate.yaml --ref <branch>`.
 on:
   workflow_dispatch:
 
@@ -14,7 +13,6 @@ permissions: {}
 
 jobs:
   gate:
-    if: github.repository == 'krlmlr/wrswoR'
     uses: krlmlr/r-release-actions/.github/workflows/release-gate.yaml@main
     permissions:
       actions: read

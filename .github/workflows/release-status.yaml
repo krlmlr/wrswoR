@@ -3,8 +3,7 @@
 # Once Posit's package manager serves the version, it tags `vX.Y.Z` and publishes the draft release that the submission wrote.
 # It then commits the development version and merges or closes the release's pull request, as that README describes.
 # A run that finds no submitted release to finish does nothing.
-# Nightly, and by hand with `gh workflow run release-status.yaml --repo krlmlr/wrswoR [-f dry-run=true]`.
-# Only on krlmlr/wrswoR: in a fork, the job is skipped.
+# Nightly, and by hand with `gh workflow run release-status.yaml [-f dry-run=true]`.
 on:
   schedule:
     - cron: "43 5 * * *"
@@ -21,7 +20,6 @@ permissions: {}
 
 jobs:
   release-status:
-    if: github.repository == 'krlmlr/wrswoR'
     uses: krlmlr/r-release-actions/.github/workflows/release-status.yaml@main
     permissions:
       contents: write
