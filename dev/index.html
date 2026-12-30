@@ -33,7 +33,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">wrswoR</a>
-        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">1.2.1.9019</span>
+        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">1.2.1.9021</span>
       </span>
     </div>
 
@@ -71,6 +71,24 @@
 <!-- badges: start -->
 
 <p>The goal of wrswoR is to provide faster implementations of weighted random sampling without replacement in R.</p>
+<div class="section level2">
+<h2 id="goals-and-non-goals">Goals and non-goals<a class="anchor" aria-label="anchor" href="#goals-and-non-goals"></a>
+</h2>
+<p>wrswoR aims to:</p>
+<ul>
+<li>Be a drop-in replacement for <code>sample.int(n, size, replace = FALSE, prob = prob)</code> that stays usable when <code>n</code> is large, where the stock implementation appears to need quadratic run time.</li>
+<li>Offer the algorithms side by side under one calling convention: rejection sampling, one-pass sampling, and reservoir sampling with exponential jumps, so that the one that suits a weight distribution can be chosen.</li>
+<li>Draw from the same distribution as the stock implementation, and show the evidence: the accompanying article validates <a href="https://krlmlr.github.io/wrswoR/reference/sample_int.html" class="external-link"><code>sample_int_rej()</code></a>, <a href="https://krlmlr.github.io/wrswoR/reference/sample_int.html" class="external-link"><code>sample_int_rank()</code></a>, <a href="https://krlmlr.github.io/wrswoR/reference/sample_int.html" class="external-link"><code>sample_int_crank()</code></a> and <a href="https://krlmlr.github.io/wrswoR/reference/sample_int.html" class="external-link"><code>sample_int_expj()</code></a> against <a href="https://rdrr.io/r/base/sample.html" class="external-link"><code>base::sample.int()</code></a>.</li>
+<li>Stay a light dependency for packages that need the speed: Rcpp is the only import.</li>
+</ul>
+<p>It is explicitly not trying to:</p>
+<ul>
+<li>Reproduce <a href="https://rdrr.io/r/base/sample.html" class="external-link"><code>base::sample.int()</code></a>’s draws for a given seed. The samples are distributed identically, but the sequences are not the same.</li>
+<li>Speed up the cases R already handles well: sampling with replacement, or without weights.</li>
+<li>Sample the elements of a vector. Like <a href="https://rdrr.io/r/base/sample.html" class="external-link"><code>sample.int()</code></a>, and unlike <a href="https://rdrr.io/r/base/sample.html" class="external-link"><code>sample()</code></a>, these functions return integer indices from <code>1:n</code>.</li>
+<li>Sample from inclusion probabilities, as survey sampling does. The weights here are relative, and the article points to the <code>UPxxx()</code> functions of the sampling package for that case.</li>
+</ul>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
