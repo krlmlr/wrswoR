@@ -1181,7 +1181,7 @@ as in the application of survey sampling, the `UPxxx()` functions in the \pkg{sa
 The author would like to thank the Swiss National Science Foundation for
 financial support (grant 138270).
 This work would have been much more difficult without the \pkg{BatchJobs}
-and \pkg{BatchExperiment} packages
+and \pkg{BatchExperiments} packages
 `r knitcitations::citep(citation("BatchExperiments"))`.
 The \pkg{dplyr}
 `r knitcitations::citep(citation("dplyr"))`
