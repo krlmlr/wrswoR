@@ -12,7 +12,6 @@
 ^vignettes/out$
 ^inst/web$
 ^inst/staticdocs$
-^cran-comments\.md$
 ^tic\.R$
 ^vignettes/internal$
 ^docs$
