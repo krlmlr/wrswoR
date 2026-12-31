@@ -4,12 +4,11 @@
 
 ## Bug fixes
 
-- The registered native routines can now be called only through their symbols, which resolves the NOTE "Please ensure forceSymbols = TRUE" that `R CMD check` gives on R-devel (#117).
+- Fix `R CMD check` note on R-devel (#117).
 
 ## Documentation
 
-- The README states the goals and non-goals of the package (#92).
-- The README recommends `pak::pak()` for installing the development version (#87).
+- The README states the goals and non-goals of the package (#92) and recommends `pak::pak()` for installing the development version (#87).
 
 
 # wrswoR 1.2.1 (2026-05-13)
